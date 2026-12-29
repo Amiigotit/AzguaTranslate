@@ -1,5 +1,5 @@
 // Backend: kunci DeepL hanya dibaca di sini, tidak pernah dikirim ke browser.
-import { allow, type DB } from '../limit'
+import { allow, type DB } from '../limit.js'
 
 type Context = { request: Request; env: { DEEPL_API_KEY?: string; DB?: DB } }
 

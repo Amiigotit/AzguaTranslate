@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "full": "npm run build && wrangler pages dev dist",
+    "full": "npm run build && wrangler pages dev dist --d1 DB=azgua-limit",
     "test": "vitest run"
   },
   "dependencies": {

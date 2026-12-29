@@ -2,10 +2,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { onRequestPost } from '../functions/api/translate'
 import { splitText } from '../src/lib/documents'
 
+const fakeDb = (ok: boolean) => ({
+  prepare: () => ({ run: async () => ({}), bind: () => ({ first: async () => (ok ? { used: 1 } : null) }) }),
+})
 const call = (body: unknown, key: string | undefined = 'uji:fx') =>
   onRequestPost({
     request: new Request('http://test', { method: 'POST', body: JSON.stringify(body) }),
-    env: { DEEPL_API_KEY: key },
+    env: { DEEPL_API_KEY: key, DB: fakeDb(true) },
   })
 const valid = { text: 'Halo', source: 'id', target: 'en' }
 const deepl = (status: number) =>
@@ -52,5 +55,18 @@ describe('pemecah dokumen', () => {
 
   it('teks kosong tidak menghasilkan potongan', () => {
     expect(splitText('   ')).toEqual([])
+  })
+})
+
+describe('pembatas kuota', () => {
+  it('menolak tanpa memanggil DeepL jika kuota habis', async () => {
+    const spy = vi.fn()
+    vi.stubGlobal('fetch', spy)
+    const res = await onRequestPost({
+      request: new Request('http://test', { method: 'POST', body: JSON.stringify(valid) }),
+      env: { DEEPL_API_KEY: 'uji:fx', DB: fakeDb(false) },
+    })
+    expect(res.status).toBe(429)
+    expect(spy).not.toHaveBeenCalled()
   })
 })

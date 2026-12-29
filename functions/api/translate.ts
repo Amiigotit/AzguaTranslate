@@ -1,5 +1,7 @@
 // Backend: kunci DeepL hanya dibaca di sini, tidak pernah dikirim ke browser.
-type Context = { request: Request; env: { DEEPL_API_KEY?: string } }
+import { allow, type DB } from '../limit'
+
+type Context = { request: Request; env: { DEEPL_API_KEY?: string; DB?: DB } }
 
 const MAX_CHARS = 500
 const SOURCES = ['id', 'en', 'ar', 'zh', 'ja', 'ko', 'fr', 'de', 'es']
@@ -20,6 +22,14 @@ export async function onRequestPost({ request, env }: Context) {
 
   if (!text.trim() || text.length > MAX_CHARS) return reply({ error: `Teks harus berisi 1 sampai ${MAX_CHARS} karakter.` }, 400)
   if (!target || (source !== 'auto' && !SOURCES.includes(source))) return reply({ error: 'Bahasa tidak didukung.' }, 400)
+
+  if (!env.DB) return reply({ error: 'Pembatas kuota belum dipasang di server.' }, 500)
+  try {
+    const ip = request.headers.get('CF-Connecting-IP') ?? 'lokal'
+    if (!(await allow(env.DB, ip, text.length))) return reply({ error: 'Batas pemakaian hari ini tercapai. Coba lagi besok.' }, 429)
+  } catch {
+    return reply({ error: 'Pembatas kuota bermasalah. Coba lagi.' }, 500)
+  }
 
   const host = key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com'
   try {

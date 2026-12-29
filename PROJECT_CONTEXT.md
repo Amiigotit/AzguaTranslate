@@ -37,12 +37,12 @@ index.html, vite.config.ts, tsconfig.json, package.json, public/,
 src/{main.tsx, App.tsx, index.css}
 
 ## Status
-- Tahap saat ini: 8 selesai, berikutnya Tahap 9
-- Selesai: semua fitur utama + dokumen + pengujian
-- Belum selesai: persiapan deploy dan deploy
-- Tes: npm test (tests/app.test.ts, 13 tes)
-- Menjalankan: npm run full (port 8788)
-- Environment variables: DEEPL_API_KEY (.dev.vars); VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY (.env.local)
-- Sebelum deploy: tinjau Confirm email; batasi endpoint terjemahan
+- Tahap saat ini: 9 selesai, berikutnya Tahap 10
+- Selesai: semua fitur, pengujian, pembatas kuota (functions/limit.ts, D1)
+- Belum selesai: deploy Cloudflare Pages
+- Deploy butuh: build `npm run build`, output `dist`, binding D1 bernama DB
+- Menjalankan: npm run full (port 8788); tes: npm test
+- Environment variables: DEEPL_API_KEY (secret); VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
+- Catatan: Confirm email mati (pendaftaran tanpa verifikasi email)
 - Error: tidak ada
-- Langkah berikutnya: persiapan deployment Cloudflare Pages
+- Langkah berikutnya: hubungkan GitHub ke Cloudflare Pages

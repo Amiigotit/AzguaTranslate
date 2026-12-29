@@ -4,6 +4,7 @@ import Account from './components/Account'
 import Glossary from './components/Glossary'
 import SavedList from './components/SavedList'
 import Translator from './components/Translator'
+import ThemeToggle from './components/ThemeToggle'
 import { useUserId, type Entry } from './lib/library'
 import { supabase } from './lib/supabase'
 
@@ -33,15 +34,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="bg-ink text-white">
+      <header className="bg-header text-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
           <div className="flex items-center gap-3">
-            <span className="rounded-lg bg-sun p-2 text-ink">
+            <span className="rounded-lg bg-sun p-2 text-header">
               <Languages className="size-5" aria-hidden />
             </span>
             <span className="font-display text-xl font-bold">AzguaTranslate</span>
           </div>
-          <Account />
+          <div className="flex min-w-0 items-center gap-1">
+            <ThemeToggle />
+            <Account />
+          </div>
         </div>
         <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4">
           {TABS.map((t) => (

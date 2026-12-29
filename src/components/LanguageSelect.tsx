@@ -15,7 +15,7 @@ export default function LanguageSelect({ label, value, onChange, allowAuto }: Pr
       onChange={(e) => onChange(e.target.value)}
       className="min-w-0 flex-1 rounded-lg bg-transparent px-3 py-2 font-semibold hover:bg-foam"
     >
-      {allowAuto && <option value={AUTO}>Deteksi otomatis</option>}
+      {allowAuto && <option value={AUTO}>Otomatis</option>}
       {languages.map((l) => (
         <option key={l.code} value={l.code}>
           {l.name}

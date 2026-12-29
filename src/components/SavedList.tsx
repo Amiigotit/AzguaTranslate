@@ -57,7 +57,7 @@ export default function SavedList({ table, loggedIn, guestItems = [], onGuestDel
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Cari teks"
-        className="rounded-lg border border-ink/20 bg-white px-3 py-2"
+        className="rounded-lg border border-ink/20 bg-card px-3 py-2"
       />
       <p aria-live="polite" className="text-sm text-ink/60">{notice}</p>
       {loading ? (
@@ -67,11 +67,11 @@ export default function SavedList({ table, loggedIn, guestItems = [], onGuestDel
       ) : (
         <ul className="flex flex-col gap-3">
           {shown.map((r) => (
-            <li key={r.id} className="flex gap-3 rounded-xl border border-ink/10 bg-white p-4">
+            <li key={r.id} className="flex gap-3 rounded-xl border border-ink/10 bg-card p-4">
               <div className="min-w-0 flex-1 break-words">
                 <p className="text-sm text-ink/60">{langName(r.source_lang)} ke {langName(r.target_lang)}</p>
                 <p className="whitespace-pre-wrap">{r.source_text}</p>
-                <p className="font-semibold whitespace-pre-wrap text-lagoon">{r.translated_text}</p>
+                <p className="font-semibold whitespace-pre-wrap text-accent">{r.translated_text}</p>
               </div>
               <div className="flex flex-col gap-1">
                 {table === 'history' && loggedIn && (

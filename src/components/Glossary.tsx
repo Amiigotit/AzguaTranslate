@@ -6,7 +6,7 @@ import LanguageSelect from './LanguageSelect'
 
 type Term = { id: string; source_lang: string; target_lang: string; term: string; meaning: string }
 const COLUMNS = 'id, source_lang, target_lang, term, meaning'
-const field = 'min-w-0 rounded-lg border border-ink/20 bg-white px-3 py-2'
+const field = 'min-w-0 rounded-lg border border-ink/20 bg-card px-3 py-2'
 
 export default function Glossary({ loggedIn }: { loggedIn: boolean }) {
   const [terms, setTerms] = useState<Term[]>([])
@@ -66,7 +66,7 @@ export default function Glossary({ loggedIn }: { loggedIn: boolean }) {
       {terms.length === 0 && <p>Belum ada istilah.</p>}
       <ul className="flex flex-col gap-2">
         {terms.map((t) => (
-          <li key={t.id} className="flex items-center gap-3 rounded-xl border border-ink/10 bg-white p-4">
+          <li key={t.id} className="flex items-center gap-3 rounded-xl border border-ink/10 bg-card p-4">
             <div className="min-w-0 flex-1 break-words">
               <p><strong>{t.term}</strong>: {t.meaning}</p>
               <p className="text-sm text-ink/60">{langName(t.source_lang)} ke {langName(t.target_lang)}</p>

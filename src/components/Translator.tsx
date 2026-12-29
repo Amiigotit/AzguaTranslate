@@ -84,7 +84,7 @@ export default function Translator({ onTranslated }: { onTranslated: (entry: Ent
 
   return (
     <section aria-label="Penerjemah">
-      <fieldset disabled={loading} className="min-w-0 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+      <fieldset disabled={loading} className="min-w-0 overflow-hidden rounded-2xl border border-ink/10 bg-card">
         <div className="flex items-center gap-2 border-b border-ink/10 p-2">
           <LanguageSelect label="Bahasa sumber" value={source} onChange={(code) => { setSource(code); resetOutput() }} allowAuto />
           <button onClick={swap} disabled={source === AUTO} aria-label="Tukar bahasa" title="Tukar bahasa" className={iconButton}>

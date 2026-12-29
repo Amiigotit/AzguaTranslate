@@ -37,13 +37,12 @@ index.html, vite.config.ts, tsconfig.json, package.json, public/,
 src/{main.tsx, App.tsx, index.css}
 
 ## Status
-- Tahap saat ini: 5 selesai, berikutnya Tahap 6
-- Selesai: fondasi, UI, terjemahan DeepL, auth + tamu, riwayat, favorit, glosarium (RLS)
-- Belum selesai: dark mode, responsif, dokumen, pengujian, deploy
-- File baru: supabase/schema.sql (sudah dijalankan), src/lib/library.ts, src/components/{SavedList,Glossary}.tsx
+- Tahap saat ini: 6 selesai, berikutnya Tahap 7
+- Selesai: fondasi, UI, terjemahan DeepL, auth + tamu, riwayat, favorit, glosarium, dark mode, responsif
+- Belum selesai: terjemahan dokumen, pengujian, deploy
+- File baru: src/components/ThemeToggle.tsx
 - Menjalankan: npm run full (port 8788)
 - Environment variables: DEEPL_API_KEY (.dev.vars); VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY (.env.local)
-- Catatan: glosarium belum dipakai DeepL; daftar memuat maks 200 data terbaru
 - Sebelum deploy: tinjau Confirm email; batasi endpoint terjemahan
 - Error: tidak ada
-- Langkah berikutnya: dark mode dan penyempurnaan responsif
+- Langkah berikutnya: dokumen TXT/DOCX/PDF

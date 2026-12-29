@@ -25,7 +25,7 @@ export default function Account() {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  if (!supabase) return <span className="text-sm text-white/70">Mode tamu</span>
+  if (!supabase) return <span className="text-sm whitespace-nowrap text-white/70">Mode tamu</span>
   const auth = supabase.auth
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -61,7 +61,7 @@ export default function Account() {
   if (email) {
     return (
       <div className="flex min-w-0 items-center gap-3">
-        <span className="truncate text-sm text-white/70">{email}</span>
+        <span className="hidden truncate text-sm text-white/70 sm:block">{email}</span>
         <button onClick={logout} className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 font-semibold hover:bg-white/10">
           <LogOut className="size-4" /> Keluar
         </button>
@@ -83,7 +83,7 @@ export default function Account() {
         <User className="size-4" /> Masuk
       </button>
 
-      <dialog ref={dialog} className="m-auto w-[min(22rem,92vw)] rounded-2xl p-6 text-ink backdrop:bg-ink/60">
+      <dialog ref={dialog} className="m-auto w-[min(22rem,92vw)] rounded-2xl bg-card p-6 text-ink backdrop:bg-black/60">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-display text-xl font-bold">{mode === 'login' ? 'Masuk' : 'Daftar akun'}</h2>
           <button onClick={() => dialog.current?.close()} aria-label="Tutup" className="rounded-lg p-1 hover:bg-foam">
@@ -116,7 +116,7 @@ export default function Account() {
             setMode(mode === 'login' ? 'register' : 'login')
             setMessage('')
           }}
-          className="mt-4 text-sm font-semibold text-lagoon underline"
+          className="mt-4 text-sm font-semibold text-accent underline"
         >
           {mode === 'login' ? 'Belum punya akun? Daftar' : 'Sudah punya akun? Masuk'}
         </button>

@@ -1,13 +1,21 @@
 import { Languages } from 'lucide-react'
+import Translator from './components/Translator'
 
 export default function App() {
   return (
-    <main className="grid min-h-screen place-items-center bg-slate-50 p-6 text-slate-900">
-      <div className="text-center">
-        <Languages className="mx-auto mb-4 size-12 text-teal-700" aria-hidden />
-        <h1 className="text-3xl font-bold">AzguaTranslate</h1>
-        <p className="mt-2 text-slate-600">Fondasi proyek berhasil berjalan.</p>
-      </div>
-    </main>
+    <div className="min-h-screen">
+      <header className="bg-ink text-white">
+        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
+          <span className="rounded-lg bg-sun p-2 text-ink">
+            <Languages className="size-5" aria-hidden />
+          </span>
+          <span className="font-display text-xl font-bold">AzguaTranslate</span>
+        </div>
+      </header>
+      <main className="mx-auto max-w-5xl px-4 py-8">
+        <h1 className="mb-6 font-display text-3xl font-bold md:text-4xl">Terjemahkan teks Anda</h1>
+        <Translator />
+      </main>
+    </div>
   )
 }

@@ -1,1 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-mist: #eef4f3;
+  --color-ink: #0f2a33;
+  --color-lagoon: #0b6e6a;
+  --color-foam: #dcefeb;
+  --color-sun: #f2b134;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-mist text-ink font-sans antialiased;
+}
+
+button, select, textarea {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+}

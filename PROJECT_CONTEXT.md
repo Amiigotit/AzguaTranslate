@@ -37,10 +37,11 @@ index.html, vite.config.ts, tsconfig.json, package.json, public/,
 src/{main.tsx, App.tsx, index.css}
 
 ## Status
-- Tahap saat ini: 1 (menunggu konfirmasi berjalan di Codespaces)
-- Selesai: belum ada
-- Belum selesai: semua fitur
-- Perubahan terakhir: fondasi proyek dibuat
-- Error: belum ada laporan
-- Langkah berikutnya: jalankan npm run dev, cek tampilan, push
+- Tahap saat ini: 2 selesai, berikutnya Tahap 3
+- Selesai: Tahap 1 (fondasi), Tahap 2 (UI utama: pilih/tukar bahasa, hapus, penghitung, responsif)
+- Belum selesai: terjemahan API, auth, riwayat, favorit, glosarium, dark mode, dokumen, deploy
+- Struktur tambahan: src/languages.ts, src/components/{Translator,LanguageSelect}.tsx
+- Perubahan terakhir: UI utama; tombol Terjemahkan sengaja nonaktif
+- Error: tidak ada
+- Langkah berikutnya: pilih API terjemahan (jelaskan kuota dan biaya dulu)
 - Environment variables: belum ada

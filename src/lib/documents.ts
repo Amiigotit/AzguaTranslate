@@ -29,17 +29,21 @@ export async function extractText(file: File): Promise<string> {
   throw new Error('Format tidak didukung')
 }
 
-// Memecah teks menjadi potongan maksimal `max` karakter, diutamakan di baris baru atau spasi.
-export function splitText(text: string, max = 500): string[] {
-  const parts: string[] = []
+// Memecah teks maksimal `max` karakter. `sep` adalah pemisah asli sebelum potongan itu.
+export function splitText(text: string, max = 500): { text: string; sep: string }[] {
+  const parts: { text: string; sep: string }[] = []
   let rest = text.replace(/\r\n/g, '\n').trim()
+  let sep = ''
   while (rest.length > max) {
     let cut = rest.lastIndexOf('\n', max)
     if (cut < 1) cut = rest.lastIndexOf(' ', max)
     if (cut < 1) cut = max
-    parts.push(rest.slice(0, cut).trim())
-    rest = rest.slice(cut).trim()
+    const head = rest.slice(0, cut).trimEnd()
+    const tail = rest.slice(cut).trimStart()
+    parts.push({ text: head, sep })
+    sep = rest.slice(head.length, rest.length - tail.length)
+    rest = tail
   }
-  if (rest) parts.push(rest)
+  if (rest) parts.push({ text: rest, sep })
   return parts
 }

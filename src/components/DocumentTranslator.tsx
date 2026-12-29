@@ -49,7 +49,8 @@ export default function DocumentTranslator() {
     setResult('')
     cancelled.current = false
     const parts = splitText(text)
-    const done: string[] = []
+    let output = ''
+    let done = 0
     try {
       for (const [i, part] of parts.entries()) {
         if (cancelled.current) break
@@ -57,20 +58,21 @@ export default function DocumentTranslator() {
         const res = await fetch('/api/translate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: part, source, target }),
+          body: JSON.stringify({ text: part.text, source, target }),
         })
         const data = await res.json().catch(() => ({}))
         if (!res.ok || typeof data.translation !== 'string') {
           setError(data.error ?? 'Server terjemahan tidak merespons.')
           break
         }
-        done.push(data.translation)
+        output += part.sep + data.translation
+        done++
       }
     } catch {
       setError('Tidak ada koneksi ke server.')
     }
-    setResult(done.join('\n'))
-    setStatus(done.length === parts.length ? 'Selesai.' : `Berhenti: ${done.length} dari ${parts.length} bagian selesai.`)
+    setResult(output)
+    setStatus(done === parts.length ? 'Selesai.' : `Berhenti: ${done} dari ${parts.length} bagian selesai.`)
     setBusy(false)
   }
 

@@ -37,13 +37,12 @@ index.html, vite.config.ts, tsconfig.json, package.json, public/,
 src/{main.tsx, App.tsx, index.css}
 
 ## Status
-- Tahap saat ini: 7 selesai, berikutnya Tahap 8
-- Selesai: fondasi, UI, terjemahan DeepL, auth + tamu, riwayat, favorit, glosarium, dark mode, responsif, dokumen
-- Belum selesai: pengujian menyeluruh, deploy
-- File baru: src/lib/documents.ts, src/components/DocumentTranslator.tsx
-- Dokumen: dibaca di browser (mammoth, pdfjs-dist), maks 5.000 karakter, hasil TXT, tidak disimpan
+- Tahap saat ini: 8 selesai, berikutnya Tahap 9
+- Selesai: semua fitur utama + dokumen + pengujian
+- Belum selesai: persiapan deploy dan deploy
+- Tes: npm test (tests/app.test.ts, 13 tes)
 - Menjalankan: npm run full (port 8788)
 - Environment variables: DEEPL_API_KEY (.dev.vars); VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY (.env.local)
 - Sebelum deploy: tinjau Confirm email; batasi endpoint terjemahan
 - Error: tidak ada
-- Langkah berikutnya: pengujian dan perbaikan error
+- Langkah berikutnya: persiapan deployment Cloudflare Pages

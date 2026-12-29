@@ -37,13 +37,12 @@ index.html, vite.config.ts, tsconfig.json, package.json, public/,
 src/{main.tsx, App.tsx, index.css}
 
 ## Status
-- Tahap saat ini: 3 selesai, berikutnya Tahap 4
-- Selesai: fondasi, UI utama, terjemahan DeepL (maks 500 karakter)
-- Belum selesai: auth, riwayat, favorit, glosarium, dark mode, dokumen, deploy
-- File baru: functions/api/translate.ts (Pages Function)
-- Keputusan: pakai DeepL Developer (1 juta karakter total); jika habis, pindah ke Cloudflare Workers AI
+- Tahap saat ini: 4 selesai, berikutnya Tahap 5
+- Selesai: fondasi, UI, terjemahan DeepL, auth Supabase + mode tamu
+- Belum selesai: riwayat, favorit, glosarium, dark mode, dokumen, deploy
+- File baru: src/lib/supabase.ts, src/components/Account.tsx, .env.example
 - Menjalankan: npm run full (port 8788)
-- Environment variables: DEEPL_API_KEY (di .dev.vars, jangan di-commit)
-- Catatan: endpoint belum punya pembatas permintaan; tambahkan sebelum deploy
+- Environment variables: DEEPL_API_KEY (.dev.vars); VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY (.env.local)
+- Catatan sebelum deploy: Confirm email masih mati; endpoint terjemahan belum dibatasi
 - Error: tidak ada
-- Langkah berikutnya: Supabase dan autentikasi
+- Langkah berikutnya: tabel riwayat, favorit, glosarium dengan RLS

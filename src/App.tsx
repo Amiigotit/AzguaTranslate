@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Languages } from 'lucide-react'
 import Account from './components/Account'
+import DocumentTranslator from './components/DocumentTranslator'
 import Glossary from './components/Glossary'
 import SavedList from './components/SavedList'
 import Translator from './components/Translator'
@@ -10,6 +11,7 @@ import { supabase } from './lib/supabase'
 
 const TABS = [
   { id: 'translate', label: 'Penerjemah' },
+  { id: 'documents', label: 'Dokumen' },
   { id: 'history', label: 'Riwayat' },
   { id: 'favorites', label: 'Favorit' },
   { id: 'glossary', label: 'Glosarium' },
@@ -68,6 +70,9 @@ export default function App() {
         <div hidden={tab !== 'translate'}>
           <Translator onTranslated={record} />
           {saveError && <p role="alert" className="mt-3 text-red-700">{saveError}</p>}
+        </div>
+        <div hidden={tab !== 'documents'}>
+          <DocumentTranslator />
         </div>
         {(tab === 'history' || tab === 'favorites') && (
           <SavedList

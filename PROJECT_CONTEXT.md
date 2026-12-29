@@ -37,11 +37,13 @@ index.html, vite.config.ts, tsconfig.json, package.json, public/,
 src/{main.tsx, App.tsx, index.css}
 
 ## Status
-- Tahap saat ini: 2 selesai, berikutnya Tahap 3
-- Selesai: Tahap 1 (fondasi), Tahap 2 (UI utama: pilih/tukar bahasa, hapus, penghitung, responsif)
-- Belum selesai: terjemahan API, auth, riwayat, favorit, glosarium, dark mode, dokumen, deploy
-- Struktur tambahan: src/languages.ts, src/components/{Translator,LanguageSelect}.tsx
-- Perubahan terakhir: UI utama; tombol Terjemahkan sengaja nonaktif
+- Tahap saat ini: 3 selesai, berikutnya Tahap 4
+- Selesai: fondasi, UI utama, terjemahan DeepL (maks 500 karakter)
+- Belum selesai: auth, riwayat, favorit, glosarium, dark mode, dokumen, deploy
+- File baru: functions/api/translate.ts (Pages Function)
+- Keputusan: pakai DeepL Developer (1 juta karakter total); jika habis, pindah ke Cloudflare Workers AI
+- Menjalankan: npm run full (port 8788)
+- Environment variables: DEEPL_API_KEY (di .dev.vars, jangan di-commit)
+- Catatan: endpoint belum punya pembatas permintaan; tambahkan sebelum deploy
 - Error: tidak ada
-- Langkah berikutnya: pilih API terjemahan (jelaskan kuota dan biaya dulu)
-- Environment variables: belum ada
+- Langkah berikutnya: Supabase dan autentikasi

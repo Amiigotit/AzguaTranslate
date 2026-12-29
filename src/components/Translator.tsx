@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { ArrowLeftRight, Copy, X } from 'lucide-react'
 import { AUTO, languages } from '../languages'
 import LanguageSelect from './LanguageSelect'
+import type { Entry } from '../lib/library'
 
 const MAX_CHARS = 500
 const iconButton =
   'rounded-lg p-2 hover:bg-foam disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent'
 
-export default function Translator() {
+export default function Translator({ onTranslated }: { onTranslated: (entry: Entry) => void }) {
   const [source, setSource] = useState(AUTO)
   const [target, setTarget] = useState('en')
   const [text, setText] = useState('')
@@ -42,6 +43,12 @@ export default function Translator() {
       }
       setResult(data.translation)
       if (source === AUTO) setDetected(data.detected)
+      onTranslated({
+        source_lang: source === AUTO ? data.detected : source,
+        target_lang: target,
+        source_text: text,
+        translated_text: data.translation,
+      })
     } catch {
       setError('Tidak ada koneksi ke server. Periksa internet Anda.')
     } finally {
